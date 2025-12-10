@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+       
+       @font-face {
+    font-family: 'ChangwonDangamRounded';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2511-1@1.0/ChangwonDangamRound-Regular.woff2') format('woff2');
+    font-weight: normal;
+    font-display: swap;
+    }
+
+    @font-face {
+    font-family: 'HsJandari';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2510-2@1.0/HSJandari.woff2') format('woff2');
+    font-weight: normal;
+    font-display: swap;
+    }
+
+
+  h1{font-family: 'HsJandari';}
+  h1{font-size: 50px;}
+  h1{margin:0px;}
+  h1{text-align: center;}
+  h1{margin-top: 40px;}
+  h1{margin-bottom: 30px;}
+  h1{color:rgb(124, 87, 49);}
+ 
+
+  p {font-family: 'ChangwonDangamRounded';}
+  p {text-align: center;}
+  p {margin-bottom: 20px;}
+  p {color:rgb(213, 162, 41);}
+  p {font-size: 19px;}
+  p {padding-left: 30px;}
+  p {padding-right: 30px;}
+
+  
+  div {border-style:dotted;}
+  div {border-radius: 30px;}
+  div {border-width:4px;}
+  div {width: 500px;}
+  div {border-color:rgb(242, 185, 166);}
+  div {background-color: rgb(250, 242, 205);}
+  
+
+  body {background-color:rgb(248, 238, 187);}
+  body {margin-top: 200px;}
+  body {display: flex;
+  flex-direction: column;
+  align-items: center;}
+
+    
+
+    </style>
+</head>
+<body>
+<div>
+    <h1><span id="word">당신</span>을 위한 말씀</h1>
+    <p>오늘 <span id="name2">당신</span>을 위한 말씀은 <span id="verse">...</span></p>
+    
+
+    <p>
+        <lable>
+            Name:<input type="text" id="nameInput">
+        </lable>
+    </p>
+
+    <p>
+        <lable>
+            Bible
+            <select id="Bible">
+            <option value="">골라주세요</option>
+            <option value="하나님이 00(이)에게 주신 것은 두려워하는 마음이 아니요 오직 능력과 사랑과 절제하는 마음이니">딤후 1:7</option>
+            <option value="모든 지킬 만한 것 중에 더욱 00(이)의 마음을 지키라 생명의 근원이 이에서 남이니라">잠언 4:23</option>
+            <option value="사랑하는 00아 우리가 서로 사랑하자 사랑은 하나님께 속한 것이니 사랑하는 자마다 하나님으로부터 나서 하나님을 알고">요일 4:7</option>
+            <option value="이는 나 여호와 너의 하나님이 00(이)의 오른손을 붙들고 네게 이르기를 두려워하지 말라 내가 00(을)를 도우리라 할 것임이니라">사 41:13</option>
+            <option value="나의 사랑 00아 너는 어여쁘고 아무 흠이 없구나">아가 4:7</option>
+            <option value="여호와는 의로우사 의로운 일을 좋아하시나니 정직한 00(은)는 그의 얼굴을 뵈오리로다">시편 11:7</option>
+        </select>
+        </lable>
+    </p>
+</div>
+
+<script>
+    function update() {
+        word.textContent= nameInput.value;
+
+        name2.textContent= nameInput.value;
+
+    }
+
+    function updateB(){
+       //verse.textContent= Bible.value;
+        
+       let bb = Bible.value;
+       
+       bb = bb.replace(/00/g,nameInput.value)
+
+       verse.textContent= '"'+bb+'" 입니다.';
+
+    }
+
+nameInput.oninput=update;
+Bible.onchange=updateB;
+
+</script>
+
+</body>
+</html>
